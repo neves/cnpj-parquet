@@ -2,6 +2,7 @@
 name = "cnpj-parquet"
 version = "0.1.0"
 edition = "2021"
+default-run = "cnpj-parquet"
 publish = false
 
 [dependencies]
@@ -10,3 +11,4 @@ arrow-array = "57"
 csv = "1.4"
 arrow-schema = "57"
 
+arrow-select = "57"
