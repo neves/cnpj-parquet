@@ -16,7 +16,6 @@ jobs:
     steps:
       - name: Download benchmark
         run: |
-          R=https://arquivos.receitafederal.gov.br/public.php/dav/files/YggdBLfdninEJX9/${{ inputs.month }}
           C=https://dados-abertos-rf-cnpj.casadosdados.com.br/arquivos/${{ inputs.casadosdados_dir }}
           G=https://github.com/neves/cnpj-mirror/releases/download/${{ inputs.month }}
           {
@@ -26,7 +25,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           for f in Empresas1.zip Estabelecimentos1.zip; do
             for run in 1 2; do
-              for n in GitHub:$G Receita:$R CasaDados:$C; do
+              for n in GitHub:$G CasaDados:$C; do
                 out=$(curl -sL -m 600 -o /dev/null -w "%{http_code} %{time_total} %{speed_download}" "${n#*:}/$f")
                 set -- $out
                 mbs=$(awk -v s="$3" 'BEGIN{printf "%.1f", s/1e6}')
