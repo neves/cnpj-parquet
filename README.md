@@ -15,3 +15,89 @@ cargo run --release --locked -- Estabelecimentos7.zip
 A saída fica ao lado do ZIP. O conversor interpreta Latin-1 e separador ponto e vírgula. Todas as colunas são texto UTF-8, inclusive datas, códigos com zeros à esquerda e campos vazios. Arquivos com CNPJ exigem oito dígitos na raiz e, para estabelecimentos, quatro na ordem. Cada partição é preparada em memória e gravada em Parquet com Zstd, em ordem de raiz, ordem e DV quando aplicáveis. Empates e tabelas de domínio mantêm a ordem original.
 
 As partições são independentes. Não há deduplicação entre ZIPs, junções, comparação histórica nem dependência de SQLite. O uso de memória cresce com o tamanho descompactado de uma partição.
+
+## Schema
+
+O nome do Parquet é o do ZIP, com a extensão trocada. As partições `0` a `9` de um mesmo grupo repetem o schema. Toda coluna é `string` UTF-8 e obrigatória. O CSV não tem nulo: o campo vazio continua vazio. Data é `AAAAMMDD`. Código numérico conserva os zeros à esquerda.
+
+### Empresas0.parquet … Empresas9.parquet
+
+| Coluna | Conteúdo |
+| --- | --- |
+| cnpj_basico | Oito dígitos da raiz do CNPJ |
+| razao_social | Razão social ou nome empresarial |
+| natureza_juridica | Código da natureza jurídica |
+| qualificacao_responsavel | Código da qualificação do responsável |
+| capital_social | Valor com vírgula decimal |
+| porte_empresa | Código do porte |
+| ente_federativo_responsavel | Ente federativo responsável, quando houver |
+
+### Estabelecimentos0.parquet … Estabelecimentos9.parquet
+
+| Coluna | Conteúdo |
+| --- | --- |
+| cnpj_basico | Oito dígitos da raiz do CNPJ |
+| cnpj_ordem | Quatro dígitos da ordem do estabelecimento |
+| cnpj_dv | Dois dígitos verificadores |
+| identificador_matriz_filial | `1` matriz, `2` filial |
+| nome_fantasia | Nome fantasia |
+| situacao_cadastral | Código da situação cadastral |
+| data_situacao_cadastral | Data da situação cadastral |
+| motivo_situacao_cadastral | Código do motivo da situação cadastral |
+| nome_cidade_exterior | Cidade no exterior |
+| pais | Código do país |
+| data_inicio_atividade | Data de início da atividade |
+| cnae_fiscal_principal | CNAE principal, sete dígitos |
+| cnae_fiscal_secundaria | CNAEs secundários de sete dígitos, separados por vírgula |
+| tipo_logradouro | Tipo de logradouro |
+| logradouro | Logradouro |
+| numero | Número |
+| complemento | Complemento |
+| bairro | Bairro |
+| cep | CEP, oito dígitos |
+| uf | Sigla da UF |
+| municipio | Código do município |
+| ddd_1 | DDD do telefone principal |
+| telefone_1 | Telefone principal |
+| ddd_2 | DDD do segundo telefone |
+| telefone_2 | Segundo telefone |
+| ddd_fax | DDD do fax |
+| fax | Fax |
+| correio_eletronico | Correio eletrônico |
+| situacao_especial | Situação especial |
+| data_situacao_especial | Data da situação especial |
+
+### Socios0.parquet … Socios9.parquet
+
+| Coluna | Conteúdo |
+| --- | --- |
+| cnpj_basico | Oito dígitos da raiz do CNPJ |
+| identificador_socio | `1` pessoa jurídica, `2` pessoa física, `3` estrangeiro |
+| nome_socio | Nome do sócio |
+| cnpj_cpf_socio | CNPJ ou CPF do sócio |
+| qualificacao_socio | Código da qualificação do sócio |
+| data_entrada_sociedade | Data de entrada na sociedade |
+| pais | Código do país |
+| representante_legal | CPF do representante legal |
+| nome_representante | Nome do representante legal |
+| qualificacao_representante_legal | Código da qualificação do representante legal |
+| faixa_etaria | Código da faixa etária |
+
+### Simples.parquet
+
+| Coluna | Conteúdo |
+| --- | --- |
+| cnpj_basico | Oito dígitos da raiz do CNPJ |
+| opcao_simples | Opção pelo Simples |
+| data_opcao_simples | Data de opção pelo Simples |
+| data_exclusao_simples | Data de exclusão do Simples |
+| opcao_mei | Opção pelo MEI |
+| data_opcao_mei | Data de opção pelo MEI |
+| data_exclusao_mei | Data de exclusão do MEI |
+
+### Cnaes.parquet, Motivos.parquet, Municipios.parquet, Naturezas.parquet, Paises.parquet e Qualificacoes.parquet
+
+| Coluna | Conteúdo |
+| --- | --- |
+| codigo | Código do domínio |
+| descricao | Descrição do código |
