@@ -35,7 +35,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: conversor
-          path: target/release/cnpj-parquet
+          path: |
+            target/release/cnpj-parquet
+            target/release/consolidar
           retention-days: 1
   converter:
     needs: [verificar, preparar]
@@ -60,7 +62,7 @@ jobs:
         run: |
           time ./cnpj-parquet "$NOME.zip" > "$NOME.rows"
           stat --format="%n %s bytes" "$NOME.parquet"
-          test "$(stat -c %s "$NOME.parquet")" -lt 2147483648
+          test -s "$NOME.parquet"
       - uses: actions/upload-artifact@v4
         with:
           name: dados-${{ matrix.arquivo }}
@@ -75,6 +77,12 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: conversor
       - uses: actions/download-artifact@v4
         with:
           pattern: dados-*
@@ -95,13 +103,17 @@ jobs:
           echo "$MES | $total estabelecimentos"
           if [[ "$MES" == 2026-12 ]]; then test "$total" -eq 74791845; fi
           echo "Validação local em $((SECONDS-inicio))s"
+          chmod +x consolidar
+          time bash consolidar.sh
+          cd final
+          printf '%s\n' *.parquet | sort > esperados
           inicio=$SECONDS
           if gh release view "$MES" --json isDraft > estado.json; then
             jq -e '.isDraft' estado.json
-            gh release edit "$MES" --target "$GITHUB_SHA" --notes "Dados abertos do CNPJ em Parquet. Um arquivo por ZIP. Origem: $ORIGEM/"
+            gh release edit "$MES" --target "$GITHUB_SHA" --notes "Dados abertos do CNPJ em Parquet. Partições consolidadas por categoria, com estabelecimentos em intervalos crescentes de raiz. Origem: $ORIGEM/"
           else
             gh release create "$MES" --draft --target "$GITHUB_SHA" --title "CNPJ $MES" \
-              --notes "Dados abertos do CNPJ em Parquet. Um arquivo por ZIP. Origem: $ORIGEM/"
+              --notes "Dados abertos do CNPJ em Parquet. Partições consolidadas por categoria, com estabelecimentos em intervalos crescentes de raiz. Origem: $ORIGEM/"
           fi
           echo "Preparação do rascunho em $((SECONDS-inicio))s"
           time gh release upload "$MES" *.parquet --clobber

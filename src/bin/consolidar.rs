@@ -136,3 +136,31 @@ fn main() {
     std::fs::create_dir_all("final").unwrap();
     merge(&name, Path::new("final"), 1_950_000_000);
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn ordered() {
+        let b = RecordBatch::try_from_iter(vec![
+            (
+                "raiz",
+                std::sync::Arc::new(StringArray::from(vec!["00000001", "00000002"]))
+                    as arrow_array::ArrayRef,
+            ),
+            (
+                "ordem",
+                std::sync::Arc::new(StringArray::from(vec!["9999", "0001"]))
+                    as arrow_array::ArrayRef,
+            ),
+            (
+                "dv",
+                std::sync::Arc::new(StringArray::from(vec!["99", "01"])) as arrow_array::ArrayRef,
+            ),
+        ])
+        .unwrap();
+        assert_eq!(key(&b, 0, true), 1999999);
+        assert_eq!(key(&b, 1, true), 2000101);
+        assert_eq!(key(&b, 1, false), 2);
+    }
+}
