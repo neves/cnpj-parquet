@@ -1,0 +1,19 @@
+[tools]
+python = "3.12"
+uv = "0.13.12"
+
+[tasks.stats]
+description = "Gera os relatórios Markdown dos Parquets"
+usage = """
+arg "<release>" help="Competência no formato AAAA-MM"
+arg "[diretorio]" default="."
+"""
+run = 'uv run --locked python stats.py --release "${usage_release}" "${usage_diretorio}"'
+
+[tasks.dossies]
+description = "Gera dossiês de codificação por coluna"
+usage = """
+arg "<release>" help="Competência no formato AAAA-MM"
+arg "<diretorio>" help="Diretório dos Parquets consolidados"
+"""
+run = 'uv run --locked python -m analises.dossies "${usage_release}" "${usage_diretorio}"'

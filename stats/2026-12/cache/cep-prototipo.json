@@ -1,0 +1,15 @@
+{
+  "linhas_validadas": 74791845,
+  "linhas_com_excecao": 264838,
+  "sem_catalogo": 257992,
+  "com_cep_catalogado_e_par_diferente": 6846,
+  "erros_reconstrucao": 0,
+  "ceps_catalogados": 1264338,
+  "catalogo_bytes": 2565503,
+  "excecoes_bytes": 973310,
+  "uf_e_municipio_publicados_bytes": 154332405,
+  "uf_e_municipio_controle_bytes": 151652677,
+  "ganho_frente_publicado_bytes": 150793592,
+  "ganho_frente_controle_bytes": 148113864,
+  "total_partes_publicadas_bytes": 3467884476
+}

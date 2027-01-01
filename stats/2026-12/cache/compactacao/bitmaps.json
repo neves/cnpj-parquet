@@ -1,0 +1,15 @@
+{
+  "versao": 1,
+  "sha256": [
+    "c93fe3ba6d5b47c491dd364e3536d8cdcb138afe0d32f11eeb773c5bad4dec1d",
+    "72c0eb0f7db07d777ac9dbd6d00b2f5f9f01f93970b79338f5ffa82af441a013"
+  ],
+  "resultado": {
+    "linhas": 74791845,
+    "blocos": 571,
+    "bruto": 74791848,
+    "separados": 32981235,
+    "planos_juntos": 34528426,
+    "linha": 32079127
+  }
+}

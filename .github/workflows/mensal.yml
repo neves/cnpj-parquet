@@ -76,10 +76,12 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+    env:
+      MES: ${{ needs.verificar.outputs.mes }}
     steps:
       - uses: actions/checkout@v6
         with:
-          persist-credentials: false
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: conversor
@@ -87,11 +89,8 @@ jobs:
         with:
           pattern: dados-*
           merge-multiple: true
-      - env:
-          MES: ${{ needs.verificar.outputs.mes }}
-          ORIGEM: ${{ needs.verificar.outputs.origem }}
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+      - name: Validar e consolidar Parquets
+        env:
           ARQUIVOS: ${{ needs.verificar.outputs.arquivos }}
         run: |
           set -euo pipefail
@@ -105,7 +104,18 @@ jobs:
           echo "Validação local em $((SECONDS-inicio))s"
           chmod +x consolidar
           time bash consolidar.sh
-          cd final
+          rm -- *.parquet
+      - uses: jdx/mise-action@v5
+      - name: Gerar relatórios e cache da competência
+        run: time mise run stats "$MES" final
+      - name: Preparar e validar o release
+        working-directory: final
+        env:
+          ORIGEM: ${{ needs.verificar.outputs.origem }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
           printf '%s\n' *.parquet | sort > esperados
           inicio=$SECONDS
           notas="Dados abertos do CNPJ em Parquet. Estabelecimentos em estabelecimentos.parquet e estabelecimentos-anexo.parquet, na mesma ordem de linha. Origem: $ORIGEM/"
@@ -122,4 +132,20 @@ jobs:
           gh release view "$MES" --json assets --jq '.assets[] | select(.size > 0) | .name' | sort > publicados
           diff esperados publicados
           echo "Validação remota em $((SECONDS-inicio))s"
-          time gh release edit "$MES" --draft=false
+      - name: Enviar estatísticas ao repositório
+        run: |
+          set -euo pipefail
+          git add -- "stats/$MES/"
+          if git diff --cached --quiet -- "stats/$MES/"; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Atualiza estatísticas do CNPJ $MES" -- "stats/$MES/"
+          git pull --rebase origin "$GITHUB_REF"
+          git push origin "HEAD:$GITHUB_REF"
+      - name: Publicar o release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: time gh release edit "$MES" --draft=false

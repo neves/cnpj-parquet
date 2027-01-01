@@ -1,0 +1,24 @@
+{
+  "versao": 1,
+  "sha256": [
+    "540dd6a8640e51a2e98b5b29db4551aaa65218f1953a7410e83f71a5254b7019"
+  ],
+  "resultado": {
+    "nome_socio": {
+      "bits": 24,
+      "distintos": 16391720,
+      "dicionario_bytes": 124671735,
+      "ids_bytes": 86469114,
+      "original_bytes": 297201408,
+      "saldo_bytes": 86060559
+    },
+    "cnpj_basico": {
+      "bits": 25,
+      "distintos": 17297022,
+      "dicionario_bytes": 43960771,
+      "ids_bytes": 90071994,
+      "original_bytes": 91168690,
+      "saldo_bytes": -42864075
+    }
+  }
+}

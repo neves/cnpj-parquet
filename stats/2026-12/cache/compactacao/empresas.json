@@ -1,0 +1,16 @@
+{
+  "versao": 1,
+  "sha256": [
+    "06aa137eca39dfbf07ec6150026f7d05c91bae2fedd68c5160b8b85447fed5bb"
+  ],
+  "resultado": {
+    "razao_social": {
+      "bits": 26,
+      "distintos": 66819074,
+      "dicionario_bytes": 756166202,
+      "ids_bytes": 232298541,
+      "original_bytes": 1014260296,
+      "saldo_bytes": 25795553
+    }
+  }
+}

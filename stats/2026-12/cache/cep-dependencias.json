@@ -1,0 +1,204 @@
+{
+  "versao": 1,
+  "linhas": 74791845,
+  "cep_vazio": 169265,
+  "cep_oito_digitos": 74537582,
+  "cep_outro_formato": 84998,
+  "cep_zero": 3729,
+  "preenchidos": {
+    "ceps": 1290405,
+    "linhas": 74622580,
+    "uf_ceps_conflitantes": 116,
+    "uf_linhas_em_ceps_conflitantes": 292456,
+    "uf_ceps_conflitantes_preenchidos": 116,
+    "uf_ceps_sem_valor": 0,
+    "municipio_ceps_conflitantes": 747,
+    "municipio_linhas_em_ceps_conflitantes": 1951458,
+    "municipio_ceps_conflitantes_preenchidos": 747,
+    "municipio_ceps_sem_valor": 0,
+    "bairro_ceps_conflitantes": 538740,
+    "bairro_linhas_em_ceps_conflitantes": 64633626,
+    "bairro_ceps_conflitantes_preenchidos": 538740,
+    "bairro_ceps_sem_valor": 0,
+    "logradouro_ceps_conflitantes": 622988,
+    "logradouro_linhas_em_ceps_conflitantes": 66845336,
+    "logradouro_ceps_conflitantes_preenchidos": 622988,
+    "logradouro_ceps_sem_valor": 0,
+    "ceps_com_algum_conflito": 738580,
+    "linhas_em_ceps_com_algum_conflito": 70149137
+  },
+  "oito_digitos_sem_zero": {
+    "ceps": 1264338,
+    "linhas": 74533853,
+    "uf_ceps_conflitantes": 114,
+    "uf_linhas_em_ceps_conflitantes": 288725,
+    "uf_ceps_conflitantes_preenchidos": 114,
+    "uf_ceps_sem_valor": 0,
+    "municipio_ceps_conflitantes": 744,
+    "municipio_linhas_em_ceps_conflitantes": 1947721,
+    "municipio_ceps_conflitantes_preenchidos": 744,
+    "municipio_ceps_sem_valor": 0,
+    "bairro_ceps_conflitantes": 531098,
+    "bairro_linhas_em_ceps_conflitantes": 64574776,
+    "bairro_ceps_conflitantes_preenchidos": 531098,
+    "bairro_ceps_sem_valor": 0,
+    "logradouro_ceps_conflitantes": 612902,
+    "logradouro_linhas_em_ceps_conflitantes": 66777360,
+    "logradouro_ceps_conflitantes_preenchidos": 612902,
+    "logradouro_ceps_sem_valor": 0,
+    "ceps_com_algum_conflito": 727732,
+    "linhas_em_ceps_com_algum_conflito": 70079056
+  },
+  "extremos_exemplo": {
+    "uf": [
+      [
+        "28800000",
+        "ES",
+        "RJ",
+        24625
+      ],
+      [
+        "78250000",
+        "MT",
+        "RO",
+        20194
+      ],
+      [
+        "75680001",
+        "GO",
+        "RJ",
+        19325
+      ],
+      [
+        "77500000",
+        "MG",
+        "TO",
+        17753
+      ],
+      [
+        "78600000",
+        "MT",
+        "RO",
+        15436
+      ]
+    ],
+    "municipio": [
+      [
+        "11740000",
+        "6543",
+        "6723",
+        34295
+      ],
+      [
+        "65110000",
+        "0889",
+        "0921",
+        31679
+      ],
+      [
+        "78580000",
+        "1184",
+        "8987",
+        25175
+      ],
+      [
+        "28970000",
+        "5803",
+        "6001",
+        24785
+      ],
+      [
+        "28800000",
+        "5617",
+        "5895",
+        24625
+      ]
+    ],
+    "bairro": [
+      [
+        "08210040",
+        "  BELEM",
+        "ZOOLOGICO",
+        112607
+      ],
+      [
+        "68515000",
+        "  RESIDENCIAL MARTINI",
+        "zona rural",
+        60206
+      ],
+      [
+        "88220000",
+        " ALTO SAO BENTO",
+        "vrazea",
+        53576
+      ],
+      [
+        "45810000",
+        "  CARAIVA",
+        "ÝR DE TAPERAPUAN",
+        48028
+      ],
+      [
+        "42700130",
+        "   centro",
+        "villas do atlantico",
+        43923
+      ]
+    ],
+    "logradouro": [
+      [
+        "08210040",
+        " 2 SOUTH BISCAYNE BOULEV",
+        "ZUZANO BRANDAO",
+        112607
+      ],
+      [
+        "68515000",
+        "    DUBAI QUADRA 76 LOTE 13",
+        "zumbi dos Palmares , quadra 26, lt 11",
+        60206
+      ],
+      [
+        "88220000",
+        "    302",
+        "trezentos e sessenta",
+        53576
+      ],
+      [
+        "45810000",
+        "    guaratinga",
+        "x",
+        48028
+      ],
+      [
+        "42700130",
+        "        rua tereza  nogueira",
+        "x",
+        43923
+      ]
+    ]
+  },
+  "hierarquia": {
+    "uf": {
+      "grupos": 28,
+      "linhas": 74791845,
+      "municipio_grupos_conflitantes": 26,
+      "municipio_linhas_em_grupos_conflitantes": 73309768
+    },
+    "cep+uf": {
+      "grupos": 1264456,
+      "linhas": 74533853,
+      "municipio_grupos_conflitantes": 647,
+      "municipio_linhas_em_grupos_conflitantes": 1743278
+    },
+    "cep+uf+municipio": {
+      "grupos": 1265225,
+      "linhas": 74533853,
+      "bairro_grupos_conflitantes": 531108,
+      "bairro_linhas_em_grupos_conflitantes": 64571625,
+      "logradouro_grupos_conflitantes": 612974,
+      "logradouro_linhas_em_grupos_conflitantes": 66775248
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "versao": 1,
+  "sha256": [
+    "2eb95c07bf20114cdfbe9106e229d0fbe8360349411d269977ae3d9cc7f77bba"
+  ],
+  "resultado": {
+    "descricao": {
+      "bits": 13,
+      "distintos": 5291,
+      "dicionario_bytes": 29542,
+      "ids_bytes": 9055,
+      "original_bytes": 40536,
+      "saldo_bytes": 1939
+    },
+    "codigo": {
+      "bits": 13,
+      "distintos": 5572,
+      "dicionario_bytes": 4036,
+      "ids_bytes": 9055,
+      "original_bytes": 12022,
+      "saldo_bytes": -1069
+    }
+  }
+}

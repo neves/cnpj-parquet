@@ -1,0 +1,9 @@
+[project]
+name = "cnpj-parquet"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb",
+    "numpy>=2.6.0",
+    "pyarrow",
+]

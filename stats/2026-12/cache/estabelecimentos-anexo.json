@@ -1,0 +1,62 @@
+{
+  "colunas": {
+    "bairro": {
+      "distintos": 1116132,
+      "maximo": 50,
+      "media": 11.754699258990067,
+      "minimo": 1,
+      "vazios": 0
+    },
+    "cnae_fiscal_secundaria": {
+      "distintos": 8792703,
+      "maximo": 791,
+      "media": 28.067710269455745,
+      "minimo": 7,
+      "vazios": 39263896
+    },
+    "correio_eletronico": {
+      "distintos": 36559779,
+      "maximo": 115,
+      "media": 25.361936062716957,
+      "minimo": 1,
+      "vazios": 21804326
+    },
+    "ddd_fax": {
+      "distintos": 1614,
+      "maximo": 4,
+      "media": 1.8060489650394564,
+      "minimo": 1,
+      "vazios": 66891882
+    },
+    "fax": {
+      "distintos": 1352211,
+      "maximo": 8,
+      "media": 6.156679336118368,
+      "minimo": 1,
+      "vazios": 66892003
+    },
+    "logradouro": {
+      "distintos": 5401418,
+      "maximo": 60,
+      "media": 15.51651878623933,
+      "minimo": 1,
+      "vazios": 0
+    },
+    "municipio": {
+      "distintos": 5572,
+      "maximo": 4,
+      "media": 4.0,
+      "minimo": 4,
+      "vazios": 0
+    },
+    "tipo_logradouro": {
+      "distintos": 400,
+      "maximo": 20,
+      "media": 4.313796488440987,
+      "minimo": 1,
+      "vazios": 927274
+    }
+  },
+  "sha256": "72c0eb0f7db07d777ac9dbd6d00b2f5f9f01f93970b79338f5ffa82af441a013",
+  "versao": 1
+}

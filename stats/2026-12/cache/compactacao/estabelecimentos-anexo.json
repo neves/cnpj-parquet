@@ -1,0 +1,40 @@
+{
+  "versao": 1,
+  "sha256": [
+    "72c0eb0f7db07d777ac9dbd6d00b2f5f9f01f93970b79338f5ffa82af441a013"
+  ],
+  "resultado": {
+    "correio_eletronico": {
+      "bits": 26,
+      "distintos": 36559779,
+      "dicionario_bytes": 276431893,
+      "ids_bytes": 243073497,
+      "original_bytes": 527593477,
+      "saldo_bytes": 8088087
+    },
+    "logradouro": {
+      "bits": 23,
+      "distintos": 5401418,
+      "dicionario_bytes": 39200986,
+      "ids_bytes": 215026555,
+      "original_bytes": 498339469,
+      "saldo_bytes": 244111928
+    },
+    "cnae_fiscal_secundaria": {
+      "bits": 24,
+      "distintos": 8792703,
+      "dicionario_bytes": 103112556,
+      "ids_bytes": 224375535,
+      "original_bytes": 291846473,
+      "saldo_bytes": -35641618
+    },
+    "bairro": {
+      "bits": 21,
+      "distintos": 1116132,
+      "dicionario_bytes": 6926711,
+      "ids_bytes": 196328594,
+      "original_bytes": 218673059,
+      "saldo_bytes": 15417754
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "versao": 1,
+  "sha256": [
+    "72c0eb0f7db07d777ac9dbd6d00b2f5f9f01f93970b79338f5ffa82af441a013",
+    1
+  ],
+  "resultado": {
+    "logradouro": {
+      "linhas": 74791845,
+      "blocos": 571,
+      "bits_globais_com_zero": 23,
+      "fluxos_bytes": {
+        "planos": 214046593,
+        "inteiros": 220927048,
+        "deltas": 218420059
+      },
+      "indice_bytes": 7431,
+      "melhor": "planos",
+      "ids_bytes": 214054024,
+      "dicionario_bytes": 39200986,
+      "total_bytes": 253255010,
+      "parquet_bytes": 498339469,
+      "economia_bytes": 245084459,
+      "local": {
+        "blocos": 571,
+        "dicionario_bytes": 300056783,
+        "ids_bytes": 132877178,
+        "indice_bytes": 13712,
+        "total_bytes": 432947673
+      }
+    },
+    "bairro": {
+      "linhas": 74791845,
+      "blocos": 571,
+      "bits_globais_com_zero": 21,
+      "fluxos_bytes": {
+        "planos": 188462565,
+        "inteiros": 169714024,
+        "deltas": 194438173
+      },
+      "indice_bytes": 7431,
+      "melhor": "inteiros",
+      "ids_bytes": 169721455,
+      "dicionario_bytes": 6926711,
+      "total_bytes": 176648166,
+      "parquet_bytes": 218673059,
+      "economia_bytes": 42024893,
+      "local": {
+        "blocos": 571,
+        "dicionario_bytes": 83810439,
+        "ids_bytes": 122650126,
+        "indice_bytes": 13712,
+        "total_bytes": 206474277
+      }
+    },
+    "cnae_fiscal_secundaria": {
+      "linhas": 74791845,
+      "blocos": 571,
+      "bits_globais_com_zero": 24,
+      "fluxos_bytes": {
+        "planos": 168638627,
+        "inteiros": 117282056,
+        "deltas": 196963461
+      },
+      "indice_bytes": 7431,
+      "melhor": "inteiros",
+      "ids_bytes": 117289487,
+      "dicionario_bytes": 103112556,
+      "total_bytes": 220402043,
+      "parquet_bytes": 291846473,
+      "economia_bytes": 71444430,
+      "local": {
+        "blocos": 571,
+        "dicionario_bytes": 180278049,
+        "ids_bytes": 89944725,
+        "indice_bytes": 13712,
+        "total_bytes": 270236486
+      }
+    },
+    "correio_eletronico": {
+      "linhas": 74791845,
+      "blocos": 571,
+      "bits_globais_com_zero": 26,
+      "ids_zero": 21804326,
+      "fluxos_bytes": {
+        "planos": 209916799,
+        "inteiros": 197068122,
+        "deltas": 224918876
+      },
+      "indice_bytes": 7431,
+      "melhor": "inteiros",
+      "ids_bytes": 197075553,
+      "dicionario_bytes": 276431893,
+      "total_bytes": 473507446,
+      "parquet_bytes": 527593477,
+      "economia_bytes": 54086031,
+      "local": {
+        "blocos": 571,
+        "dicionario_bytes": 440145444,
+        "ids_bytes": 68904492,
+        "indice_bytes": 13712,
+        "total_bytes": 509063648
+      }
+    }
+  }
+}

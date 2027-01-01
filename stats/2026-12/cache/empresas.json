@@ -1,0 +1,55 @@
+{
+  "colunas": {
+    "capital_social": {
+      "distintos": 341771,
+      "maximo": 15,
+      "media": 6.371330628312751,
+      "minimo": 4,
+      "vazios": 0
+    },
+    "cnpj_basico": {
+      "distintos": 71476473,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "ente_federativo_responsavel": {
+      "distintos": 5597,
+      "maximo": 37,
+      "media": 15.5588329421805,
+      "minimo": 4,
+      "vazios": 71401482
+    },
+    "natureza_juridica": {
+      "distintos": 91,
+      "maximo": 4,
+      "media": 4.0,
+      "minimo": 4,
+      "vazios": 0
+    },
+    "porte_empresa": {
+      "distintos": 3,
+      "maximo": 2,
+      "media": 2.0,
+      "minimo": 2,
+      "vazios": 4785
+    },
+    "qualificacao_responsavel": {
+      "distintos": 32,
+      "maximo": 2,
+      "media": 2.0,
+      "minimo": 2,
+      "vazios": 0
+    },
+    "razao_social": {
+      "distintos": 66819074,
+      "maximo": 150,
+      "media": 34.76176490701807,
+      "minimo": 2,
+      "vazios": 6
+    }
+  },
+  "sha256": "06aa137eca39dfbf07ec6150026f7d05c91bae2fedd68c5160b8b85447fed5bb",
+  "versao": 1
+}

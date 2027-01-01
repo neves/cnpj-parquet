@@ -1,0 +1,20 @@
+{
+  "colunas": {
+    "codigo": {
+      "distintos": 68,
+      "maximo": 2,
+      "media": 2.0,
+      "minimo": 2,
+      "vazios": 0
+    },
+    "descricao": {
+      "distintos": 68,
+      "maximo": 69,
+      "media": 26.63235294117647,
+      "minimo": 3,
+      "vazios": 0
+    }
+  },
+  "sha256": "143ca6a0ff9332f48a78aa8564bf86a789b542d810bff5f92283b8ec2088cbf0",
+  "versao": 1
+}

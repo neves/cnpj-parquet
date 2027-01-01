@@ -1,0 +1,24 @@
+{
+  "versao": 1,
+  "sha256": [
+    "c93fe3ba6d5b47c491dd364e3536d8cdcb138afe0d32f11eeb773c5bad4dec1d"
+  ],
+  "resultado": {
+    "telefone_1": {
+      "bits": 25,
+      "distintos": 21725576,
+      "dicionario_bytes": 43315531,
+      "ids_bytes": 233724516,
+      "original_bytes": 286552335,
+      "saldo_bytes": 9512288
+    },
+    "nome_fantasia": {
+      "bits": 25,
+      "distintos": 16934910,
+      "dicionario_bytes": 121878477,
+      "ids_bytes": 233724516,
+      "original_bytes": 256008227,
+      "saldo_bytes": -99594766
+    }
+  }
+}

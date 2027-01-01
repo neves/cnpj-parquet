@@ -1,0 +1,232 @@
+{
+  "colunas": {
+    "cnpj_basico": {
+      "alfanumericos_ascii": 65603,
+      "bordas": 0,
+      "bytes_utf8": 524824,
+      "digitos": 65603,
+      "distintos": 65603,
+      "espacos": 0,
+      "larguras": {
+        "8": 65603
+      },
+      "mais_frequente": 1,
+      "marcadores": {},
+      "nao_ascii": 0,
+      "nulos": 0,
+      "preenchidos": 65603,
+      "sequencias": 65603,
+      "trim_case_distintos": 65603,
+      "trim_distintos": 65603,
+      "vazios": 0,
+      "zeros_esquerda": 8192,
+      "zstd_dict": 375987,
+      "zstd_texto": 218557
+    },
+    "data_exclusao_mei": {
+      "alfanumericos_ascii": 65603,
+      "bordas": 0,
+      "bytes_utf8": 524824,
+      "datas": [
+        "2009-07-01",
+        "2026-12-31"
+      ],
+      "datas_invalidas": 40683,
+      "digitos": 65603,
+      "distintos": 4094,
+      "espacos": 0,
+      "larguras": {
+        "8": 65603
+      },
+      "mais_frequente": 40683,
+      "marcadores": {},
+      "nao_ascii": 0,
+      "nulos": 0,
+      "offset": {
+        "ate_255": 6231,
+        "fallback": 0,
+        "maximo": 5904,
+        "minimo": 0,
+        "negativos": 0,
+        "pares": 24920,
+        "referencia": "data_opcao_mei",
+        "zero": 329
+      },
+      "preenchidos": 65603,
+      "sequencias": 36758,
+      "trim_case_distintos": 4094,
+      "trim_distintos": 4094,
+      "vazios": 0,
+      "zeros_esquerda": 40683,
+      "zstd_dict": 72917,
+      "zstd_texto": 95128
+    },
+    "data_exclusao_simples": {
+      "alfanumericos_ascii": 65603,
+      "bordas": 0,
+      "bytes_utf8": 524824,
+      "datas": [
+        "2007-07-01",
+        "2026-12-31"
+      ],
+      "datas_invalidas": 29176,
+      "digitos": 65603,
+      "distintos": 5025,
+      "espacos": 0,
+      "larguras": {
+        "8": 65603
+      },
+      "mais_frequente": 29176,
+      "marcadores": {},
+      "nao_ascii": 0,
+      "nulos": 0,
+      "offset": {
+        "ate_255": 6586,
+        "fallback": 0,
+        "maximo": 7123,
+        "minimo": 0,
+        "negativos": 0,
+        "pares": 36427,
+        "referencia": "data_opcao_simples",
+        "zero": 397
+      },
+      "preenchidos": 65603,
+      "sequencias": 50444,
+      "trim_case_distintos": 5025,
+      "trim_distintos": 5025,
+      "vazios": 0,
+      "zeros_esquerda": 29176,
+      "zstd_dict": 98968,
+      "zstd_texto": 128694
+    },
+    "data_opcao_mei": {
+      "alfanumericos_ascii": 65603,
+      "bordas": 0,
+      "bytes_utf8": 524824,
+      "datas": [
+        "2009-07-01",
+        "2026-01-01"
+      ],
+      "datas_invalidas": 23189,
+      "digitos": 65603,
+      "distintos": 140,
+      "espacos": 0,
+      "larguras": {
+        "8": 65603
+      },
+      "mais_frequente": 23189,
+      "marcadores": {},
+      "nao_ascii": 0,
+      "nulos": 0,
+      "offset": {
+        "ate_255": 40986,
+        "fallback": 0,
+        "maximo": 6759,
+        "minimo": -5291,
+        "negativos": 434,
+        "pares": 42414,
+        "referencia": "data_opcao_simples",
+        "zero": 40965
+      },
+      "preenchidos": 65603,
+      "sequencias": 18698,
+      "trim_case_distintos": 140,
+      "trim_distintos": 140,
+      "vazios": 0,
+      "zeros_esquerda": 23189,
+      "zstd_dict": 18437,
+      "zstd_texto": 38890
+    },
+    "data_opcao_simples": {
+      "alfanumericos_ascii": 65603,
+      "bordas": 0,
+      "bytes_utf8": 524824,
+      "datas": [
+        "2007-07-01",
+        "2026-01-01"
+      ],
+      "datas_invalidas": 0,
+      "digitos": 65603,
+      "distintos": 338,
+      "espacos": 0,
+      "larguras": {
+        "8": 65603
+      },
+      "mais_frequente": 8420,
+      "marcadores": {},
+      "nao_ascii": 0,
+      "nulos": 0,
+      "preenchidos": 65603,
+      "sequencias": 18101,
+      "trim_case_distintos": 338,
+      "trim_distintos": 338,
+      "vazios": 0,
+      "zeros_esquerda": 0,
+      "zstd_dict": 26546,
+      "zstd_texto": 37128
+    },
+    "opcao_mei": {
+      "alfanumericos_ascii": 65603,
+      "bordas": 0,
+      "bytes_utf8": 65603,
+      "digitos": 0,
+      "distintos": 2,
+      "espacos": 0,
+      "larguras": {
+        "1": 65603
+      },
+      "mais_frequente": 47698,
+      "marcadores": {
+        "N": 47698
+      },
+      "nao_ascii": 0,
+      "nulos": 0,
+      "preenchidos": 65603,
+      "sequencias": 22099,
+      "trim_case_distintos": 2,
+      "trim_distintos": 2,
+      "vazios": 0,
+      "zeros_esquerda": 0,
+      "zstd_dict": 16642,
+      "zstd_texto": 16792
+    },
+    "opcao_simples": {
+      "alfanumericos_ascii": 65603,
+      "bordas": 0,
+      "bytes_utf8": 65603,
+      "digitos": 0,
+      "distintos": 2,
+      "espacos": 0,
+      "larguras": {
+        "1": 65603
+      },
+      "mais_frequente": 35321,
+      "marcadores": {
+        "N": 35321
+      },
+      "nao_ascii": 0,
+      "nulos": 0,
+      "preenchidos": 65603,
+      "sequencias": 29795,
+      "trim_case_distintos": 2,
+      "trim_distintos": 2,
+      "vazios": 0,
+      "zeros_esquerda": 0,
+      "zstd_dict": 21076,
+      "zstd_texto": 21361
+    }
+  },
+  "grupos": [
+    0,
+    56,
+    112,
+    168,
+    225,
+    281,
+    337,
+    394
+  ],
+  "linhas": 65603,
+  "sha256": "22219ce26325035b83861569a4d5cc402ac40d4ad2efef62a9ebe69a4300f46c",
+  "versao": 1
+}

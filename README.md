@@ -16,6 +16,59 @@ A saída fica ao lado do ZIP. O conversor interpreta Latin-1 e separador ponto e
 
 As partições são independentes. Não há deduplicação entre ZIPs, junções, comparação histórica nem dependência de SQLite. O uso de memória cresce com o tamanho descompactado de uma partição.
 
+## Estatísticas dos Parquets
+
+Com o mise instalado, execute em um checkout do projeto, passando o diretório dos Parquets consolidados.
+
+```sh
+mise trust
+mise run stats 2026-12 final
+```
+
+O mise gerencia o Python e o uv, que instala as dependências do arquivo de lock. Os relatórios são gravados em `stats/<release>/`. As contagens exatas e as demais estatísticas calculadas ficam em `stats/<release>/cache/`, em JSON versionado. O script valida o SHA-256 de cada Parquet antes de reaproveitar seus resultados. O workflow mensal gera esses arquivos a partir dos Parquets consolidados e envia um commit com a competência antes de publicar o release.
+
+### Dossiês de codificação
+
+Após gerar os relatórios da competência, rode:
+
+```sh
+mise run dossies 2026-12 final
+```
+
+Cada tabela ganha uma pasta em `stats/<release>/` com um Markdown por coluna. Os dossiês combinam as contagens integrais do relatório com perfis de formato, exceções e testes de codificação. Para tabelas de até 100 mil linhas, o perfil cobre todo o arquivo. Para tabelas maiores, usa uma amostra determinística de até oito grupos de linhas distribuídos pelo arquivo. A verificação do dígito do CNPJ em estabelecimentos cobre todas as linhas.
+
+O cache dos perfis fica em `stats/<release>/cache/perfis/`. A chave inclui o SHA-256 do Parquet e a versão das consultas. Mudanças apenas no texto dos dossiês reutilizam o perfil. Para analisar uma tabela isolada, use `mise exec -- uv run --locked python -m analises.dossies 2026-12 final --tabela estabelecimentos`.
+
+### Medição de compactação
+
+Os scripts experimentais ficam em `analises/`. O release mantém os Parquets de cadastro e anexo de estabelecimentos como arquivos separados, alinhados por linha.
+
+A decisão sobre separar logradouros, os resultados de busca e as demais medições estão nos [aprendizados de dezembro de 2026](stats/2026-12/aprendizados.md).
+
+Para medir o tamanho materializado dos dicionários candidatos e comparar formas de empacotar as flags de presença de estabelecimentos, use:
+
+```sh
+mise exec -- uv run --locked python -m analises.medir_compactacao 2026-12 final
+```
+
+A medição usa os Parquets da competência e as estatísticas já geradas. O relatório fica em `stats/<release>/medicao-compactacao.md`, com resultados reutilizáveis em `stats/<release>/cache/compactacao/`.
+
+Para medir dicionários globais e locais com IDs comprimidos em blocos, rode:
+
+```sh
+mise exec -- uv run --locked python -m analises.medir_ids_blocos 2026-12 final
+```
+
+O resultado fica em `stats/<release>/ids-por-bloco.md`. As consultas podem usar vários GB de espaço temporário. Use `--temporarios` para escolher o disco.
+
+Para prototipar um catálogo de logradouros e medir o impacto na busca e no tamanho:
+
+```sh
+mise exec -- uv run --locked python -m analises.prototipo_endereco final /caminho/para/prototipo
+```
+
+O protótipo preserva as fontes e grava um Parquet com cadastro e anexo reunidos, um catálogo e as medições em JSON na pasta indicada. A medição do e-mail usa duas versões temporárias com as mesmas opções de escrita.
+
 ## Schema
 
 O release publica um Parquet por categoria. Empresas e sócios reúnem as dez partições da origem. Estabelecimentos cabe em dois arquivos gravados na mesma ordem: `estabelecimentos.parquet` traz o cadastro e `estabelecimentos-anexo.parquet` traz o endereço longo, o município e o fax. A linha *i* de um é a linha *i* do outro, e os row groups têm 131.072 linhas. Toda coluna é `string` UTF-8 e obrigatória. O CSV não tem nulo: o campo vazio continua vazio. Data é `AAAAMMDD`. Código numérico conserva os zeros à esquerda.

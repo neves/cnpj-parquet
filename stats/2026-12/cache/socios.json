@@ -1,0 +1,83 @@
+{
+  "colunas": {
+    "cnpj_basico": {
+      "distintos": 17297022,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "cnpj_cpf_socio": {
+      "distintos": 1328674,
+      "maximo": 11,
+      "media": 10.920915199627466,
+      "minimo": 8,
+      "vazios": 12799
+    },
+    "data_entrada_sociedade": {
+      "distintos": 24043,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "faixa_etaria": {
+      "distintos": 10,
+      "maximo": 1,
+      "media": 1.0,
+      "minimo": 1,
+      "vazios": 0
+    },
+    "identificador_socio": {
+      "distintos": 3,
+      "maximo": 1,
+      "media": 1.0,
+      "minimo": 1,
+      "vazios": 0
+    },
+    "nome_representante": {
+      "distintos": 343302,
+      "maximo": 60,
+      "media": 24.00587312256063,
+      "minimo": 5,
+      "vazios": 28044917
+    },
+    "nome_socio": {
+      "distintos": 16391720,
+      "maximo": 149,
+      "media": 24.786747062403197,
+      "minimo": 1,
+      "vazios": 1775
+    },
+    "pais": {
+      "distintos": 198,
+      "maximo": 3,
+      "media": 3.0,
+      "minimo": 3,
+      "vazios": 28726665
+    },
+    "qualificacao_representante_legal": {
+      "distintos": 8,
+      "maximo": 2,
+      "media": 2.0,
+      "minimo": 2,
+      "vazios": 0
+    },
+    "qualificacao_socio": {
+      "distintos": 50,
+      "maximo": 2,
+      "media": 2.0,
+      "minimo": 2,
+      "vazios": 0
+    },
+    "representante_legal": {
+      "distintos": 266208,
+      "maximo": 11,
+      "media": 11.0,
+      "minimo": 11,
+      "vazios": 0
+    }
+  },
+  "sha256": "540dd6a8640e51a2e98b5b29db4551aaa65218f1953a7410e83f71a5254b7019",
+  "versao": 1
+}

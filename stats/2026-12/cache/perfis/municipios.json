@@ -1,0 +1,67 @@
+{
+  "colunas": {
+    "codigo": {
+      "alfanumericos_ascii": 5572,
+      "bordas": 0,
+      "bytes_utf8": 22288,
+      "digitos": 5572,
+      "distintos": 5572,
+      "espacos": 0,
+      "larguras": {
+        "4": 5572
+      },
+      "mais_frequente": 1,
+      "marcadores": {},
+      "nao_ascii": 0,
+      "nulos": 0,
+      "preenchidos": 5572,
+      "sequencias": 5572,
+      "trim_case_distintos": 5572,
+      "trim_distintos": 5572,
+      "vazios": 0,
+      "zeros_esquerda": 998,
+      "zstd_dict": 18869,
+      "zstd_texto": 3916
+    },
+    "descricao": {
+      "alfanumericos_ascii": 2907,
+      "bordas": 0,
+      "bytes_utf8": 64715,
+      "digitos": 0,
+      "distintos": 5291,
+      "espacos": 0,
+      "larguras": {
+        "5": 255,
+        "6": 432,
+        "7": 601,
+        "8": 573,
+        "9": 499,
+        "10": 440,
+        "11": 360,
+        "12": 324,
+        "13": 273,
+        "14": 244,
+        "15": 224,
+        "17": 185
+      },
+      "mais_frequente": 5,
+      "marcadores": {},
+      "nao_ascii": 0,
+      "nulos": 0,
+      "preenchidos": 5572,
+      "sequencias": 5572,
+      "trim_case_distintos": 5291,
+      "trim_distintos": 5291,
+      "vazios": 0,
+      "zeros_esquerda": 0,
+      "zstd_dict": 46867,
+      "zstd_texto": 35421
+    }
+  },
+  "grupos": [
+    0
+  ],
+  "linhas": 5572,
+  "sha256": "2eb95c07bf20114cdfbe9106e229d0fbe8360349411d269977ae3d9cc7f77bba",
+  "versao": 1
+}

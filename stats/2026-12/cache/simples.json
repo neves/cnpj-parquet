@@ -1,0 +1,55 @@
+{
+  "colunas": {
+    "cnpj_basico": {
+      "distintos": 51708439,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "data_exclusao_mei": {
+      "distintos": 6312,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "data_exclusao_simples": {
+      "distintos": 7014,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "data_opcao_mei": {
+      "distintos": 6300,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "data_opcao_simples": {
+      "distintos": 7062,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "opcao_mei": {
+      "distintos": 2,
+      "maximo": 1,
+      "media": 1.0,
+      "minimo": 1,
+      "vazios": 0
+    },
+    "opcao_simples": {
+      "distintos": 2,
+      "maximo": 1,
+      "media": 1.0,
+      "minimo": 1,
+      "vazios": 0
+    }
+  },
+  "sha256": "22219ce26325035b83861569a4d5cc402ac40d4ad2efef62a9ebe69a4300f46c",
+  "versao": 1
+}

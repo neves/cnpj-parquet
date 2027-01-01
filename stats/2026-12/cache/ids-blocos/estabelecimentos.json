@@ -1,0 +1,81 @@
+{
+  "versao": 1,
+  "sha256": [
+    "c93fe3ba6d5b47c491dd364e3536d8cdcb138afe0d32f11eeb773c5bad4dec1d",
+    1
+  ],
+  "resultado": {
+    "cep": {
+      "linhas": 74791845,
+      "blocos": 571,
+      "bits_globais_com_zero": 21,
+      "fluxos_bytes": {
+        "planos": 192217258,
+        "inteiros": 211498413,
+        "deltas": 197334304
+      },
+      "indice_bytes": 7431,
+      "melhor": "planos",
+      "ids_bytes": 192224689,
+      "dicionario_bytes": 2917708,
+      "total_bytes": 195142397,
+      "parquet_bytes": 288689665,
+      "economia_bytes": 93547268,
+      "local": {
+        "blocos": 571,
+        "dicionario_bytes": 146053691,
+        "ids_bytes": 129815916,
+        "indice_bytes": 13712,
+        "total_bytes": 275883319
+      }
+    },
+    "nome_fantasia": {
+      "linhas": 74791845,
+      "blocos": 571,
+      "bits_globais_com_zero": 25,
+      "fluxos_bytes": {
+        "planos": 150404837,
+        "inteiros": 109561270,
+        "deltas": 177604646
+      },
+      "indice_bytes": 7431,
+      "melhor": "inteiros",
+      "ids_bytes": 109568701,
+      "dicionario_bytes": 121878477,
+      "total_bytes": 231447178,
+      "parquet_bytes": 256008227,
+      "economia_bytes": 24561049,
+      "local": {
+        "blocos": 571,
+        "dicionario_bytes": 196397128,
+        "ids_bytes": 50759022,
+        "indice_bytes": 13712,
+        "total_bytes": 247169862
+      }
+    },
+    "telefone_1": {
+      "linhas": 74791845,
+      "blocos": 571,
+      "bits_globais_com_zero": 25,
+      "fluxos_bytes": {
+        "planos": 211175268,
+        "inteiros": 212838844,
+        "deltas": 220345477
+      },
+      "indice_bytes": 7431,
+      "melhor": "planos",
+      "ids_bytes": 211182699,
+      "dicionario_bytes": 43315531,
+      "total_bytes": 254498230,
+      "parquet_bytes": 286552335,
+      "economia_bytes": 32054105,
+      "local": {
+        "blocos": 571,
+        "dicionario_bytes": 198934628,
+        "ids_bytes": 69762300,
+        "indice_bytes": 13712,
+        "total_bytes": 268710640
+      }
+    }
+  }
+}

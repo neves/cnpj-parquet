@@ -1,0 +1,160 @@
+{
+  "colunas": {
+    "cep": {
+      "distintos": 1290405,
+      "maximo": 8,
+      "media": 7.9988998236190705,
+      "minimo": 1,
+      "vazios": 169265
+    },
+    "cnae_fiscal_principal": {
+      "distintos": 1343,
+      "maximo": 7,
+      "media": 7.0,
+      "minimo": 7,
+      "vazios": 0
+    },
+    "cnpj_basico": {
+      "distintos": 71476473,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "cnpj_dv": {
+      "distintos": 100,
+      "maximo": 2,
+      "media": 2.0,
+      "minimo": 2,
+      "vazios": 0
+    },
+    "cnpj_ordem": {
+      "distintos": 9999,
+      "maximo": 4,
+      "media": 4.0,
+      "minimo": 4,
+      "vazios": 0
+    },
+    "complemento": {
+      "distintos": 5742666,
+      "maximo": 156,
+      "media": 12.95834154895082,
+      "minimo": 1,
+      "vazios": 44148987
+    },
+    "data_inicio_atividade": {
+      "distintos": 25295,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "data_situacao_cadastral": {
+      "distintos": 21913,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 0
+    },
+    "data_situacao_especial": {
+      "distintos": 8523,
+      "maximo": 8,
+      "media": 8.0,
+      "minimo": 8,
+      "vazios": 74749946
+    },
+    "ddd_1": {
+      "distintos": 1752,
+      "maximo": 4,
+      "media": 1.9778322989028783,
+      "minimo": 1,
+      "vazios": 12261139
+    },
+    "ddd_2": {
+      "distintos": 162,
+      "maximo": 4,
+      "media": 2.558067107658618,
+      "minimo": 1,
+      "vazios": 68617885
+    },
+    "identificador_matriz_filial": {
+      "distintos": 2,
+      "maximo": 1,
+      "media": 1.0,
+      "minimo": 1,
+      "vazios": 0
+    },
+    "motivo_situacao_cadastral": {
+      "distintos": 60,
+      "maximo": 2,
+      "media": 2.0,
+      "minimo": 2,
+      "vazios": 0
+    },
+    "nome_cidade_exterior": {
+      "distintos": 6381,
+      "maximo": 54,
+      "media": 8.691574792432286,
+      "minimo": 1,
+      "vazios": 74747763
+    },
+    "nome_fantasia": {
+      "distintos": 16934910,
+      "maximo": 55,
+      "media": 18.70656193679781,
+      "minimo": 1,
+      "vazios": 47927048
+    },
+    "numero": {
+      "distintos": 314385,
+      "maximo": 6,
+      "media": 2.8937444851106426,
+      "minimo": 1,
+      "vazios": 0
+    },
+    "pais": {
+      "distintos": 221,
+      "maximo": 3,
+      "media": 2.999768623068195,
+      "minimo": 1,
+      "vazios": 72449347
+    },
+    "situacao_cadastral": {
+      "distintos": 5,
+      "maximo": 2,
+      "media": 2.0,
+      "minimo": 2,
+      "vazios": 0
+    },
+    "situacao_especial": {
+      "distintos": 8,
+      "maximo": 25,
+      "media": 13.150218382300293,
+      "minimo": 6,
+      "vazios": 74749946
+    },
+    "telefone_1": {
+      "distintos": 21725576,
+      "maximo": 8,
+      "media": 7.683269427457028,
+      "minimo": 1,
+      "vazios": 12261080
+    },
+    "telefone_2": {
+      "distintos": 1890904,
+      "maximo": 8,
+      "media": 7.99473213314346,
+      "minimo": 1,
+      "vazios": 68633375
+    },
+    "uf": {
+      "distintos": 28,
+      "maximo": 2,
+      "media": 2.0,
+      "minimo": 2,
+      "vazios": 0
+    }
+  },
+  "sha256": "c93fe3ba6d5b47c491dd364e3536d8cdcb138afe0d32f11eeb773c5bad4dec1d",
+  "versao": 1
+}
