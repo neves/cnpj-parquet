@@ -1,0 +1,12 @@
+[package]
+name = "cnpj-parquet"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+parquet = { version = "57", default-features = false, features = ["arrow","zstd"] }
+arrow-array = "57"
+csv = "1.4"
+arrow-schema = "57"
+
