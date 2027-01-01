@@ -1,0 +1,112 @@
+name: CNPJ mensal
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 12 * * *'
+permissions:
+  contents: read
+concurrency: cnpj-mensal
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    outputs:
+      mes: ${{ steps.lista.outputs.mes }}
+      origem: ${{ steps.lista.outputs.origem }}
+      arquivos: ${{ steps.lista.outputs.arquivos }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: lista
+        env:
+          GH_TOKEN: ${{ github.token }}
+        name: Verificar competência e ZIPs
+        run: python3 mensal.py
+  preparar:
+    needs: verificar
+    if: needs.verificar.outputs.mes != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: time cargo test --locked --release
+      - run: time cargo build --locked --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conversor
+          path: target/release/cnpj-parquet
+          retention-days: 1
+  converter:
+    needs: [verificar, preparar]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        arquivo: ${{ fromJSON(needs.verificar.outputs.arquivos || '[1]') }}
+    env:
+      ORIGEM: ${{ needs.verificar.outputs.origem }}
+      NOME: ${{ matrix.arquivo }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: conversor
+      - name: Baixar ZIP
+        run: |
+          chmod +x cnpj-parquet
+          curl --write-out 'Download %{time_total}s | %{size_download} bytes\n' --fail --silent --show-error --location --retry 5 --retry-all-errors "$ORIGEM/$NOME.zip" -o "$NOME.zip"
+      - name: Converter ZIP em Parquet
+        run: |
+          time ./cnpj-parquet "$NOME.zip" > "$NOME.rows"
+          stat --format="%n %s bytes" "$NOME.parquet"
+          test "$(stat -c %s "$NOME.parquet")" -lt 2147483648
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dados-${{ matrix.arquivo }}
+          path: |
+            *.parquet
+            *.rows
+          compression-level: 0
+          retention-days: 1
+  publicar:
+    needs: [verificar, converter]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dados-*
+          merge-multiple: true
+      - env:
+          MES: ${{ needs.verificar.outputs.mes }}
+          ORIGEM: ${{ needs.verificar.outputs.origem }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ARQUIVOS: ${{ needs.verificar.outputs.arquivos }}
+        run: |
+          set -euo pipefail
+          inicio=$SECONDS
+          jq -r '.[] + ".parquet"' <<< "$ARQUIVOS" | sort > esperados
+          diff esperados <(printf '%s\n' *.parquet | sort)
+          test "$(wc -l < esperados)" -eq 37
+          total=$(awk '{s+=$1} END {print s}' Estabelecimentos*.rows)
+          echo "$MES | $total estabelecimentos"
+          if [[ "$MES" == 2026-12 ]]; then test "$total" -eq 74791845; fi
+          echo "Validação local em $((SECONDS-inicio))s"
+          inicio=$SECONDS
+          if gh release view "$MES" --json isDraft > estado.json; then
+            jq -e '.isDraft' estado.json
+            gh release edit "$MES" --target "$GITHUB_SHA" --notes "Dados abertos do CNPJ em Parquet. Um arquivo por ZIP. Origem: $ORIGEM/"
+          else
+            gh release create "$MES" --draft --target "$GITHUB_SHA" --title "CNPJ $MES" \
+              --notes "Dados abertos do CNPJ em Parquet. Um arquivo por ZIP. Origem: $ORIGEM/"
+          fi
+          echo "Preparação do rascunho em $((SECONDS-inicio))s"
+          time gh release upload "$MES" *.parquet --clobber
+          inicio=$SECONDS
+          gh release view "$MES" --json assets --jq '.assets[] | select(.size > 0) | .name' | sort > publicados
+          diff esperados publicados
+          echo "Validação remota em $((SECONDS-inicio))s"
+          time gh release edit "$MES" --draft=false

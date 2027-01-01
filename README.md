@@ -1,8 +1,8 @@
-# CNPJ em Parquet · 2026-12
+# CNPJ em Parquet
 
-O workflow manual **CNPJ 2026-12** converte os 37 ZIPs da [competência de dezembro](https://dados-abertos-rf-cnpj.casadosdados.com.br/arquivos/2026-12-13/) e publica um arquivo por ZIP no [release 2026-12](https://github.com/neves/cnpj-parquet/releases/tag/2026-12). Os nomes preservam a partição, por exemplo `Estabelecimentos7.parquet`.
+O workflow **CNPJ mensal** verifica os [releases](https://github.com/neves/cnpj-parquet/releases) diariamente às 09h17 de Brasília. A partir do dia 15 procura a primeira competência pendente desde dezembro de 2026. Se faltar algum dos 37 ZIPs no [espelho](https://dados-abertos-rf-cnpj.casadosdados.com.br/arquivos/) ou uma etapa falhar, volta a tentar no dia seguinte, inclusive na virada do mês. Após publicar, só a verificação diária permanece ativa até o próximo dia 15.
 
-Em **Actions → CNPJ 2026-12 → Run workflow**, use a branch main. A compilação é compartilhada. Até dez conversões rodam ao mesmo tempo. A publicação confere os nomes, o total de 74.791.845 estabelecimentos e os anexos do rascunho antes de torná-lo público. Uma nova execução não substitui um release publicado.
+Em **Actions → CNPJ mensal → Run workflow**, a execução manual segue a mesma regra. O conversor é compilado uma vez. Cada ZIP tem um job próprio, com até dez simultâneos. Os logs separam download, staging, ordenação, escrita, validação e publicação. A publicação confere os 37 nomes e os anexos antes de abrir o release. A contagem de 74.791.845 estabelecimentos é específica de dezembro de 2026.
 
 ## Conversão local
 

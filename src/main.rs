@@ -36,6 +36,7 @@ fn key(category: &str, row: &csv::ByteRecord) -> Option<u64> {
 }
 
 fn main() {
+    let start = std::time::Instant::now();
     let input = PathBuf::from(std::env::args_os().nth(1).expect("informe o ZIP"));
     let name = input
         .file_stem()
@@ -80,7 +81,16 @@ fn main() {
         }
     }
     assert!(child.wait().unwrap().success() && !index.is_empty());
+    let staged = std::time::Instant::now();
+    eprintln!(
+        "Descompactação, CSV e staging: {:.3}s | {} linhas | {} ignoradas",
+        start.elapsed().as_secs_f64(),
+        index.len(),
+        skipped
+    );
     index.sort_unstable();
+    eprintln!("Ordenação: {:.3}s", staged.elapsed().as_secs_f64());
+    let sorted = std::time::Instant::now();
     let props = WriterProperties::builder()
         .set_compression(Compression::ZSTD(ZstdLevel::try_new(5).unwrap()))
         .set_max_row_group_size(131072)
@@ -117,7 +127,11 @@ fn main() {
     let meta = writer.close().unwrap();
     assert_eq!(meta.file_metadata().num_rows(), index.len() as i64);
     std::fs::rename(tmp, output).unwrap();
-    eprintln!("Ignorados: {skipped}");
+    eprintln!(
+        "Codificação e escrita Parquet: {:.3}s",
+        sorted.elapsed().as_secs_f64()
+    );
+    eprintln!("Conversão total: {:.3}s", start.elapsed().as_secs_f64());
     println!("{}", index.len());
 }
 #[cfg(test)]

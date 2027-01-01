@@ -2,3 +2,4 @@
 *.zip
 *.parquet
 *.partial
+__pycache__/
