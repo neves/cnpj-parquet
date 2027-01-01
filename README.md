@@ -44,6 +44,7 @@ O cache dos perfis fica em `stats/<release>/cache/perfis/`. A chave inclui o SHA
 Os scripts experimentais ficam em `analises/`. O release mantém os Parquets de cadastro e anexo de estabelecimentos como arquivos separados, alinhados por linha.
 
 A decisão sobre separar logradouros, os resultados de busca e as demais medições estão nos [aprendizados de dezembro de 2026](stats/2026-12/aprendizados.md).
+Consulte também o [guia de estrutura e evolução do CNPJ](stats/conhecimento/README.md) e o [acervo de experimentos e séries históricas](stats/conhecimento/fontes.md).
 
 Para medir o tamanho materializado dos dicionários candidatos e comparar formas de empacotar as flags de presença de estabelecimentos, use:
 

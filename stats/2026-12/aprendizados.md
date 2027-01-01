@@ -1,5 +1,7 @@
 # Aprendizados de compactação do CNPJ
 
+Veja também o [guia de chaves, MEI, endereços e estabilidade mensal](../conhecimento/README.md).
+
 ## Decisão
 
 Manter o cadastro e o anexo de estabelecimentos como dois Parquets alinhados por linha no GitHub Release. Preservar os campos e tipos atuais, incluindo logradouro, CEP, UF, município, e-mail e dígito verificador. O protótipo que reunia cadastro e anexo, substituía o texto por `logradouro_id` e distribuía um catálogo separado aumentou o tamanho total e encareceu a busca que precisa do texto. A meta continua sendo reduzir o Parquet mensal preservando os valores e a velocidade de busca por CNPJ.
