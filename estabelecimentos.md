@@ -28,3 +28,5 @@ Os totais são o tamanho do arquivo. As demais linhas são o tamanho comprimido 
 | nome_cidade_exterior | 0,4 |  |  |
 | situacao_especial | 0,3 |  |  |
 | **Total** | **1.711,5** | **Total** | **1.756,4** |
+
+A diferença é 44,9 MB. Para igualar, transfira 22,45 MB do anexo para o estabelecimento.

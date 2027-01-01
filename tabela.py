@@ -27,8 +27,8 @@ def linha(esq, dir_):
     return f"| {a} | {am if am is not None else ''} | {b} | {bm if bm is not None else ''} |"
 
 
-def mb(n):
-    return f"{n / MB:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+def mb(n, casas=1):
+    return f"{n / MB:,.{casas}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 def main():
@@ -53,6 +53,15 @@ def main():
         direita = (cols_b[i][0], mb(cols_b[i][1])) if i < len(cols_b) else None
         corpo.append(linha(esq, direita))
     corpo.append(f"| **Total** | **{mb(total_a)}** | **Total** | **{mb(total_b)}** |")
+    diferenca = abs(total_a - total_b)
+    if total_b >= total_a:
+        origem, destino = "anexo", "estabelecimento"
+    else:
+        origem, destino = "estabelecimento", "anexo"
+    corpo.append("")
+    corpo.append(
+        f"A diferença é {mb(diferenca)} MB. Para igualar, transfira {mb(diferenca / 2, 2)} MB do {origem} para o {destino}."
+    )
     corpo.append("")
     SAIDA.write_text("\n".join(corpo), encoding="utf-8")
     print(SAIDA)
