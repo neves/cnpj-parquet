@@ -108,12 +108,13 @@ jobs:
           cd final
           printf '%s\n' *.parquet | sort > esperados
           inicio=$SECONDS
+          notas="Dados abertos do CNPJ em Parquet. Estabelecimentos em dois arquivos na mesma ordem de linha. Origem: $ORIGEM/"
           if gh release view "$MES" --json isDraft > estado.json; then
             jq -e '.isDraft' estado.json
-            gh release edit "$MES" --target "$GITHUB_SHA" --notes "Dados abertos do CNPJ em Parquet. Partições consolidadas por categoria, com estabelecimentos em intervalos crescentes de raiz. Origem: $ORIGEM/"
+            gh release edit "$MES" --target "$GITHUB_SHA" --notes "$notas"
           else
             gh release create "$MES" --draft --target "$GITHUB_SHA" --title "CNPJ $MES" \
-              --notes "Dados abertos do CNPJ em Parquet. Partições consolidadas por categoria, com estabelecimentos em intervalos crescentes de raiz. Origem: $ORIGEM/"
+              --notes "$notas"
           fi
           echo "Preparação do rascunho em $((SECONDS-inicio))s"
           time gh release upload "$MES" *.parquet --clobber
