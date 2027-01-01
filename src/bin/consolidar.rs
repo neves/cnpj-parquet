@@ -11,7 +11,14 @@ use std::{cmp::Reverse, collections::BinaryHeap, fs::File, path::Path, sync::Arc
 fn texto(nome: &str) -> bool {
     matches!(
         nome,
-        "nome_fantasia" | "cnae_fiscal_secundaria" | "logradouro" | "correio_eletronico"
+        "cnae_fiscal_secundaria"
+            | "tipo_logradouro"
+            | "logradouro"
+            | "bairro"
+            | "municipio"
+            | "ddd_fax"
+            | "fax"
+            | "correio_eletronico"
     )
 }
 
@@ -78,10 +85,10 @@ fn merge(name: &str, dest: &Path) {
     let (principal, schema_principal) = projetar(&schema, false);
     let anexo = est.then(|| {
         let (idx, anexo_schema) = projetar(&schema, true);
-        assert_eq!(idx.len(), 4, "colunas de texto ausentes em {name}");
+        assert_eq!(idx.len(), 8, "colunas de texto ausentes em {name}");
         (
             idx,
-            abrir(&dest.join("estabelecimentos-texto.parquet"), anexo_schema),
+            abrir(&dest.join("estabelecimentos-anexo.parquet"), anexo_schema),
         )
     });
     let mut heap = BinaryHeap::new();
@@ -183,14 +190,14 @@ mod tests {
     #[test]
     fn separa_texto() {
         let schema = Schema::new(
-            ["cnpj_basico", "nome_fantasia", "logradouro", "uf"]
+            ["cnpj_basico", "nome_fantasia", "logradouro", "uf", "bairro"]
                 .into_iter()
                 .map(|nome| Field::new(nome, arrow_schema::DataType::Utf8, false))
                 .collect::<Vec<_>>(),
         );
         let (principal, _) = projetar(&schema, false);
         let (anexo, _) = projetar(&schema, true);
-        assert_eq!(principal, vec![0, 3]);
-        assert_eq!(anexo, vec![1, 2]);
+        assert_eq!(principal, vec![0, 1, 3]);
+        assert_eq!(anexo, vec![2, 4]);
     }
 }

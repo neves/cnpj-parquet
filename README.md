@@ -18,7 +18,7 @@ As partições são independentes. Não há deduplicação entre ZIPs, junções
 
 ## Schema
 
-O release publica um Parquet por categoria. Empresas e sócios reúnem as dez partições da origem. Estabelecimentos cabe em dois arquivos gravados na mesma ordem: `estabelecimentos.parquet` traz o cadastro e `estabelecimentos-texto.parquet` traz o texto longo. A linha *i* de um é a linha *i* do outro, e os row groups têm 131.072 linhas. Toda coluna é `string` UTF-8 e obrigatória. O CSV não tem nulo: o campo vazio continua vazio. Data é `AAAAMMDD`. Código numérico conserva os zeros à esquerda.
+O release publica um Parquet por categoria. Empresas e sócios reúnem as dez partições da origem. Estabelecimentos cabe em dois arquivos gravados na mesma ordem: `estabelecimentos.parquet` traz o cadastro e `estabelecimentos-anexo.parquet` traz o endereço longo, o município e o fax. A linha *i* de um é a linha *i* do outro, e os row groups têm 131.072 linhas. Toda coluna é `string` UTF-8 e obrigatória. O CSV não tem nulo: o campo vazio continua vazio. Data é `AAAAMMDD`. Código numérico conserva os zeros à esquerda.
 
 ### empresas.parquet
 
@@ -40,6 +40,7 @@ O release publica um Parquet por categoria. Empresas e sócios reúnem as dez pa
 | cnpj_ordem | Quatro dígitos da ordem do estabelecimento |
 | cnpj_dv | Dois dígitos verificadores |
 | identificador_matriz_filial | `1` matriz, `2` filial |
+| nome_fantasia | Nome fantasia |
 | situacao_cadastral | Código da situação cadastral |
 | data_situacao_cadastral | Data da situação cadastral |
 | motivo_situacao_cadastral | Código do motivo da situação cadastral |
@@ -47,31 +48,30 @@ O release publica um Parquet por categoria. Empresas e sócios reúnem as dez pa
 | pais | Código do país |
 | data_inicio_atividade | Data de início da atividade |
 | cnae_fiscal_principal | CNAE principal, sete dígitos |
-| tipo_logradouro | Tipo de logradouro |
 | numero | Número |
 | complemento | Complemento |
-| bairro | Bairro |
 | cep | CEP, oito dígitos |
 | uf | Sigla da UF |
-| municipio | Código do município |
 | ddd_1 | DDD do telefone principal |
 | telefone_1 | Telefone principal |
 | ddd_2 | DDD do segundo telefone |
 | telefone_2 | Segundo telefone |
-| ddd_fax | DDD do fax |
-| fax | Fax |
 | situacao_especial | Situação especial |
 | data_situacao_especial | Data da situação especial |
 
-### estabelecimentos-texto.parquet
+### estabelecimentos-anexo.parquet
 
-Mesma quantidade de linhas e a mesma ordem de `estabelecimentos.parquet`.
+Mesma quantidade de linhas e a mesma ordem de `estabelecimentos.parquet`. Os tamanhos medidos estão em [estabelecimentos.md](estabelecimentos.md).
 
 | Coluna | Conteúdo |
 | --- | --- |
-| nome_fantasia | Nome fantasia |
 | cnae_fiscal_secundaria | CNAEs secundários de sete dígitos, separados por vírgula |
+| tipo_logradouro | Tipo de logradouro |
 | logradouro | Logradouro |
+| bairro | Bairro |
+| municipio | Código do município |
+| ddd_fax | DDD do fax |
+| fax | Fax |
 | correio_eletronico | Correio eletrônico |
 
 ### socios.parquet

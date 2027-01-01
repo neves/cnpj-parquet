@@ -11,7 +11,7 @@ done
 for pid in "${pids[@]}"; do wait "$pid"; done
 cat Empresas.log Socios.log Estabelecimentos.log
 test -f final/estabelecimentos.parquet
-test -f final/estabelecimentos-texto.parquet
+test -f final/estabelecimentos-anexo.parquet
 test ! -e final/estabelecimentos-00.parquet
 test ! -e final/estabelecimentos-01.parquet
 if [[ "$MES" == 2026-12 ]]; then

@@ -32,5 +32,5 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo 'Dados abertos do CNPJ em Parquet. Estabelecimentos em dois arquivos na mesma ordem de linha. Origem: https://dados-abertos-rf-cnpj.casadosdados.com.br/arquivos/2026-12-13/' > notas.md
+          echo 'Dados abertos do CNPJ em Parquet. Estabelecimentos em estabelecimentos.parquet e estabelecimentos-anexo.parquet, na mesma ordem de linha. Origem: https://dados-abertos-rf-cnpj.casadosdados.com.br/arquivos/2026-12-13/' > notas.md
           python3 migrar.py
